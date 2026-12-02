@@ -309,7 +309,7 @@ export interface ExperienceItem {
 // If you have held a security role, add it here — it carries a lot of weight with recruiters.
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: 'Senior full-stack developer & security engineer',
+    role: 'Senior Software Engineer & Security Engineer',
     company: 'Freelance & Contract',
     period: '2023 — Present',
     summary:
