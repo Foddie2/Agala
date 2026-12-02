@@ -153,7 +153,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'Tools & Workflow',
     description: 'How I keep delivery fast and quality high.',
-    items: ['Git', 'GitHub', 'CI/CD', 'SSR & Hydration', 'Performance Optimization', 'Responsive Design'],
+    items: [
+      'Git',
+      'GitHub',
+      'CI/CD',
+      'SSR & Hydration',
+      'Performance Optimization',
+      'Responsive Design',
+    ],
   },
 ];
 
@@ -199,7 +206,8 @@ export const PROJECTS: Project[] = [
     slug: 'ecommerce-store',
     title: 'E-commerce Store — Shopify & Custom Web',
     category: 'Commerce',
-    summary: 'A responsive storefront with fast product filtering, persistent cart and a short checkout.',
+    summary:
+      'A responsive storefront with fast product filtering, persistent cart and a short checkout.',
     problem:
       'A growing catalogue was hard to browse, the cart lost state between pages, and a long checkout path was costing completed orders.',
     solution:
@@ -211,7 +219,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Angular', 'Shopify Storefront API', 'TypeScript', 'Signals', 'Tailwind CSS'],
     image: '/images/projects/ecommerce-store.jpg',
-    imageAlt: 'Electronics storefront shown on desktop and mobile, with hero banner, categories and best sellers',
+    imageAlt:
+      'Electronics storefront shown on desktop and mobile, with hero banner, categories and best sellers',
     demoUrl: null,
     sourceUrl: PROFILE.github,
   },
@@ -231,7 +240,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Angular', 'TypeScript', 'REST APIs', 'Charting', 'SSR'],
     image: '/images/projects/analytics-dashboard.jpg',
-    imageAlt: 'Sales overview dashboard with KPI cards, monthly performance bar chart and sales growth gauge',
+    imageAlt:
+      'Sales overview dashboard with KPI cards, monthly performance bar chart and sales growth gauge',
     demoUrl: null,
     sourceUrl: PROFILE.github,
   },
@@ -273,7 +283,11 @@ export const SERVICES: Service[] = [
     icon: 'shield',
     title: 'Application Security & DevSecOps',
     body: 'Find and fix vulnerabilities before attackers do, and make security checks an automatic part of every release.',
-    deliverables: ['OWASP-based security review', 'SAST/DAST/SCA in CI/CD', 'Secrets & dependency hygiene'],
+    deliverables: [
+      'OWASP-based security review',
+      'SAST/DAST/SCA in CI/CD',
+      'Secrets & dependency hygiene',
+    ],
   },
   {
     icon: 'radar',
@@ -295,14 +309,16 @@ export interface ExperienceItem {
 // If you have held a security role, add it here — it carries a lot of weight with recruiters.
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: 'Frontend Developer — Angular',
+    role: 'Senior full-stack developer & security engineer',
     company: 'Freelance & Contract',
     period: '2023 — Present',
     summary:
       'Designing and building business applications for clients in retail, logistics and e-commerce.',
     highlights: [
       'Delivered inventory and order-management dashboards that replaced spreadsheet workflows.',
+      'Implemented secure authentication and authorization mechanisms.',
       'Built Shopify storefronts and integrations with the Storefront and Admin APIs.',
+      'Conducted security reviews and implemented fixes for identified vulnerabilities.',
       'Added security checks (dependency scanning, secrets detection) to project CI pipelines.',
     ],
   },
@@ -314,6 +330,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       'Integrated REST APIs for catalogue, orders and reporting data.',
       'Built reusable UI components that sped up delivery across projects.',
+      'Implemented security best practices for frontend applications.',
       'Improved load performance and mobile responsiveness of key pages.',
     ],
   },
@@ -325,6 +342,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       'Shipped responsive sites with HTML, CSS and TypeScript.',
       'Set up Git-based workflows and deployment for client projects.',
+      'Implemented basic security measures (HTTPS, input validation, authentication).',
     ],
   },
 ];
