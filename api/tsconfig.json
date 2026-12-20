@@ -1,0 +1,15 @@
+/* Settings Vercel uses to compile the functions in this folder (and the
+   files they import). The project's root tsconfig.json is for Angular and
+   keeps `import` syntax, which Vercel's Node runtime can't load here. */
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["./*.ts", "../src/contact-handler.ts"]
+}
