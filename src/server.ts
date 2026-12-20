@@ -9,7 +9,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { contactApi } from './contact-api';
 
-// Load SMTP settings from a local .env file when present (never commit it).
+// Load Resend settings from a local .env file when present (never commit it).
 if (existsSync('.env')) process.loadEnvFile('.env');
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
@@ -19,7 +19,7 @@ const angularApp = new AngularNodeAppEngine();
 
 app.set('trust proxy', 1);
 
-/** Contact form: POST /api/contact emails the message to you. */
+/** Email: POST /api/contact (contact form) and POST /api/resend/inbound (Resend webhook). */
 app.use(contactApi());
 
 /**

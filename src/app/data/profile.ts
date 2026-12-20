@@ -32,7 +32,7 @@ export const PROFILE = {
 
   /**
    * Where the contact form posts. "/api/contact" is this app's own Express
-   * endpoint (src/contact-api.ts), which emails you via SMTP — see .env.example.
+   * endpoint (src/contact-api.ts), which emails you via Resend — see .env.example.
    */
   contactFormEndpoint: '/api/contact',
 } as const;
