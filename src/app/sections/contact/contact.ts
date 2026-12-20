@@ -9,10 +9,13 @@ import { SectionHeading } from '../../shared/section-heading/section-heading';
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 
-/** Shape of a Formspree error response: { errors: [{ message }] }. */
+/**
+ * Error bodies the form can get back: field errors and messages from
+ * /api/contact, or a hosting error such as Vercel's { error: { code, message } }.
+ */
 interface FormErrorBody {
-  error?: string;
-  errors?: { message?: string }[];
+  error?: unknown;
+  errors?: { message?: unknown }[];
 }
 
 @Component({
@@ -262,7 +265,12 @@ export class Contact {
   private errorMessage(err: HttpErrorResponse): string | undefined {
     if (err.status === 0) return 'Network error — check your connection and try again.';
     const body = err.error as FormErrorBody | null;
-    const msg = body?.errors?.map((e) => e.message).filter(Boolean).join(' ') || body?.error;
-    return msg || undefined;
+    const fieldErrors = Array.isArray(body?.errors)
+      ? body.errors.map((e) => e?.message).filter((m): m is string => typeof m === 'string' && m !== '')
+      : [];
+    if (fieldErrors.length) return fieldErrors.join(' ');
+    if (typeof body?.error === 'string' && body.error) return body.error;
+    // Anything else (a hosting or server error): show a plain message, never raw data.
+    return undefined;
   }
 }
